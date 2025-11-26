@@ -1,0 +1,23 @@
+{
+  "name": "sunnyside_agency_landing_page",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "lint": "eslint && stylelint \"src/**/*.css\"",
+    "test": "playwright"
+  },
+  "packageManager": "pnpm@10.23.0",
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "playwright": "1.56.1",
+    "stylelint": "^16.26.0",
+    "stylelint-config-standard": "^39.0.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.2.4"
+  }
+}
