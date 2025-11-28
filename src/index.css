@@ -1,0 +1,317 @@
+@font-face {
+  font-family: barlow;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/barlow-v13-latin-600.woff2");
+}
+
+@font-face {
+  font-family: fraunces;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/fraunces-v38-latin-700.woff2");
+}
+
+@font-face {
+  font-family: fraunces;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/fraunces-v38-latin-900.woff2");
+}
+
+:root {
+  --font-size: 18px;
+  --line-height: 1.2;
+  --line-height-body: 1.6;
+  --font-family: barlow, arial, helvetica, sans-serif;
+
+  --red-400: hsl(7deg 99% 70%);
+  --yellow-500: hsl(51deg 100% 49%);
+  --green-800: hsl(167deg 40% 24%);
+  --blue-800: hsl(198deg 62% 26%);
+  --green-500: hsl(167deg 34% 41%);
+
+  --grey-950: hsl(212deg 27% 19%);
+  --grey-600: hsl(213deg 9% 39%);
+  --grey-550: hsl(232deg 10% 55%);
+  --grey-400: hsl(210deg 4% 67%);
+  --white: hsl(0deg 100% 100%);
+
+  --font-1: 900 2.25em / var(--line-height) fraunces, var(--font-family);
+  --font-2: 900 1.875em / var(--line-height) fraunces, var(--font-family);
+  --font-3: 900 1.5em / var(--line-height) fraunces, var(--font-family);
+  --font-4: 900 1em / var(--line-height) fraunces, var(--font-family);
+  --font-5: 700 0.875em / var(--line-height) fraunces, var(--font-family);
+
+  --space-block: 3.5em;
+  --space-inline: 1.25em;
+  --space-text: 1.625em;
+}
+
+body {
+  font-weight: 600;
+  font-size: var(--font-size);
+  line-height: var(--line-height-body);
+  font-family: var(--font-family);
+  color: var(--grey-950);
+}
+
+h1 {
+  font: var(--font-1);
+  text-transform: uppercase;
+  letter-spacing: 0.125em;
+}
+
+h2 {
+  font: var(--font-2);
+}
+
+h3 {
+  font: var(--font-3);
+}
+
+h4 {
+  font: var(--font-4);
+  text-transform: uppercase;
+}
+
+main > h4 {
+  padding-block-start: var(--space-block);
+  letter-spacing: 0.125em;
+  text-align: center;
+  color: var(--grey-400);
+}
+
+article {
+  text-align: center;
+}
+
+header {
+  display: flex;
+  flex-flow: column wrap;
+
+  gap: var(--space-block);
+  padding-inline: var(--space-inline);
+  padding-block-start: var(--space-text);
+
+  min-height: 28em;
+
+  background:
+    url("/images/icon-arrow-down.svg") 50% 70% no-repeat,
+    url("/images/mobile/image-header.jpg") center no-repeat;
+  background-size: auto, cover;
+  color: var(--white);
+
+  text-align: center;
+}
+
+header nav {
+  display: flex;
+  position: relative;
+}
+
+header nav::before {
+  content: "";
+  width: 100%;
+  height: 2em;
+
+  mask-image: url("/images/logo.svg");
+  mask-position: left;
+  mask-repeat: no-repeat;
+  mask-size: 6.5em;
+  background-color: var(--white);
+}
+
+header nav button {
+  width: 2em;
+  height: 2em;
+  border: none;
+
+  mask-image: url("/images/icon-hamburger.svg");
+  mask-position: right;
+  mask-repeat: no-repeat;
+  background-color: var(--white);
+}
+
+.menu {
+  position: absolute;
+  top: var(--space-block);
+
+  display: flex;
+  flex-flow: column wrap;
+  width: 100%;
+
+  background-color: transparent;
+}
+
+.menu::before {
+  content: "";
+
+  align-self: end;
+  height: 1.5em;
+  width: 1.5em;
+
+  background-color: var(--white);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+.menu ul {
+  display: flex;
+  align-items: center;
+  flex-flow: column wrap;
+  gap: var(--space-text);
+  padding-block: var(--space-text);
+  background-color: var(--white);
+  color: var(--grey-550);
+}
+
+.menu li a {
+  display: block;
+}
+
+.menu li:last-child a {
+  padding: var(--space-inline) calc(1.5 * var(--space-inline));
+
+  border-radius: 99em;
+
+  font: var(--font-5);
+  text-transform: uppercase;
+  background-color: var(--yellow-500);
+  color: var(--grey-950);
+}
+
+.featured article section {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  gap: var(--space-text);
+  padding: var(--space-block) var(--space-inline);
+}
+
+.featured article section p {
+  color: var(--grey-550);
+}
+
+.featured article section h4 {
+  position: relative;
+}
+
+.featured article section h4::after {
+  position: absolute;
+  left: -5%;
+  bottom: 0;
+  z-index: -1;
+
+  content: "";
+  height: 40%;
+  width: 110%;
+  border-radius: 99em;
+}
+
+.featured article:nth-child(1) section h4::after {
+  background-color: var(--yellow-500);
+}
+
+.featured article:nth-child(2) section h4::after {
+  background-color: var(--red-400);
+}
+
+.featured article:nth-child(n + 3) {
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: end;
+
+  padding: var(--space-block) var(--space-inline);
+  gap: var(--space-text);
+
+  min-height: 32em;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.featured article:nth-child(3) {
+  background-image: url("/images/mobile/image-graphic-design.jpg");
+  color: var(--green-800);
+}
+
+.featured article:nth-child(4) {
+  background-image: url("/images/mobile/image-photography.jpg");
+  color: var(--blue-800);
+}
+
+.testimonial {
+  display: flex;
+  flex-flow: column wrap;
+  gap: var(--space-block);
+  padding: var(--space-block) var(--space-inline);
+}
+
+.testimonial article {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  gap: var(--space-text);
+  color: var(--grey-600);
+}
+
+.testimonial article img {
+  border-radius: 100%;
+  width: 4em;
+}
+
+.testimonial article strong {
+  display: block;
+  font: var(--font-4);
+  color: var(--grey-950);
+}
+
+.testimonial article small {
+  color: var(--grey-400);
+}
+
+.gallery {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
+}
+
+footer {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  gap: var(--space-block);
+
+  padding-block: calc(2 * var(--space-block)) var(--space-block);
+  padding-inline: var(--space-inline);
+
+  position: relative;
+
+  background-color: hsl(from var(--green-500) h s l / 62.5%);
+  color: var(--green-800);
+}
+
+footer::before {
+  position: absolute;
+  top: var(--space-block);
+
+  content: "";
+  height: 2em;
+  width: 100%;
+
+  mask-image: url("/images/logo.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 10em;
+  background-color: var(--green-800);
+}
+
+footer nav ul {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-text);
+  color: var(--green-800);
+}
+
+footer nav:first-child {
+  align-self: stretch;
+}
