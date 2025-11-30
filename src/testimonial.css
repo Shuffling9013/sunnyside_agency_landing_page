@@ -1,0 +1,52 @@
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-block);
+
+  padding: var(--space-block) var(--space-inline);
+}
+
+.testimonial-head {
+  letter-spacing: 0.125em;
+  text-align: center;
+  color: var(--grey-400);
+}
+
+.testimonial-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-block);
+  max-width: 60em;
+}
+
+@media (width >= 768px) {
+  .testimonial-main {
+    flex-direction: row;
+    gap: var(--space-inline);
+  }
+}
+
+.testimonial article {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  gap: var(--space-text);
+
+  color: var(--grey-600);
+}
+
+.testimonial article img {
+  border-radius: 100%;
+  max-width: 4em;
+}
+
+.testimonial article strong {
+  display: block;
+  font: var(--font-4);
+  color: var(--grey-950);
+}
+
+.testimonial article small {
+  color: var(--grey-400);
+}
