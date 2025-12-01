@@ -43,8 +43,8 @@ Users should be able to:
 
 ### TODO
 
-- Visual regression test
 - Optimize mobile assets
+- Compose servers
 
 ### Built with
 
