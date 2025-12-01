@@ -21,7 +21,14 @@
 }
 
 .featured-link {
+  --underline-color: var(--grey-550);
+  --underline-opacity: 25%;
   position: relative;
+  cursor: pointer;
+}
+
+.featured-link:hover {
+  --underline-opacity: 100%;
 }
 
 .featured-link::before {
@@ -34,18 +41,20 @@
   height: 40%;
   width: 110%;
   border-radius: 99em;
+  background-color: var(--underline-color);
+  opacity: var(--underline-opacity);
+}
+
+.featured-area-1 .featured-link {
+  --underline-color: var(--yellow-500);
+}
+
+.featured-area-2 .featured-link {
+  --underline-color: var(--red-400);
 }
 
 :is(.featured-area-1, .featured-area-2) p {
   color: var(--grey-550);
-}
-
-.featured-area-1 .featured-link::before {
-  background-color: var(--yellow-500);
-}
-
-.featured-area-2 .featured-link::before {
-  background-color: var(--red-400);
 }
 
 .featured-area-3 {

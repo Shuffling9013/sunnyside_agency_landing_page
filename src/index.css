@@ -20,7 +20,11 @@
 }
 
 :root {
-  --font-size: 18px;
+  --font-size: clamp(
+    18px,
+    calc(18px + (100vw - 375px) * (20 - 18) / (1440 - 375)),
+    20px
+  );
   --line-height: 1.2;
   --line-height-body: 1.6;
   --font-family: barlow, arial, helvetica, sans-serif;
@@ -46,10 +50,23 @@
   --space-block: 3.5em;
   --space-inline: 1.25em;
   --space-text: 1.625em;
+}
 
-  --screen-sm: 375px;
-  --screen-md: 810px;
-  --screen-lg: 1440px;
+@media (width >= 768px) {
+  :root {
+    --line-height: 1.4;
+    --line-height-body: 1.7;
+
+    --font-1: 900 2.75em / var(--line-height) fraunces, var(--font-family);
+    --font-2: 900 2.25em / var(--line-height) fraunces, var(--font-family);
+    --font-3: 900 1.75em / var(--line-height) fraunces, var(--font-family);
+    --font-4: 900 1em / var(--line-height) fraunces, var(--font-family);
+    --font-5: 700 0.875em / var(--line-height) fraunces, var(--font-family);
+
+    --space-block: 3.5em;
+    --space-inline: 1.25em;
+    --space-text: 1.625em;
+  }
 }
 
 body {
@@ -112,6 +129,14 @@ footer {
   color: var(--green-800);
 }
 
+footer img:hover {
+  filter: brightness(100);
+}
+
+footer a:hover {
+  color: var(--white);
+}
+
 footer section.logo {
   height: 2em;
   width: 100%;
@@ -124,6 +149,7 @@ footer section.logo {
 
 footer nav ul {
   display: flex;
+  align-items: center;
   gap: var(--space-text);
   margin-block-end: var(--space-block);
   color: var(--green-500);
