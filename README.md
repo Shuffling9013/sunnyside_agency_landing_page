@@ -43,7 +43,6 @@ Users should be able to:
 
 ### TODO
 
-- Optimize mobile assets
 - Compose servers
 
 ### Built with

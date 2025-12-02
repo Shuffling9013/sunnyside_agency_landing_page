@@ -112,7 +112,7 @@ header {
   padding-inline: var(--space-inline);
   padding-block: var(--space-inline) calc(2 * var(--space-block));
 
-  background-image: url("/images/mobile/image-header.jpg");
+  background-image: url("/images/mobile/image-header.avif");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
