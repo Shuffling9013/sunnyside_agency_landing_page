@@ -10,7 +10,6 @@ This is a solution to the [Sunnyside agency landing page challenge on Frontend M
   - [Links](#links)
 - [My process](#my-process)
   - [Built with](#built-with)
-  - [TODO](#todo)
 
 ## Overview
 
@@ -40,10 +39,6 @@ Users should be able to:
 ---
 
 ## My process
-
-### TODO
-
-- Compose servers
 
 ### Built with
 
