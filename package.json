@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "build": "vite build --base /sunnyside_agency_landing_page",
     "dev": "vite",
     "lint": "eslint && stylelint \"src/**/*.css\"",
     "snap": "node tests/baseline_screenshot.ts",
